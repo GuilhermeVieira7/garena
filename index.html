@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="csrf-token" content="dqDWzpB3tP9nikkSTaISha9UBgRhaPVRrDAg25Hd">
+<title>Centro de Recarga Free Fire</title>
+<meta name="description" content="Centro de Recarga FreeFire"/>
+<meta name="keywords" content="recarga, freefire, diamantes, itens garena"/>
+<meta name="author" content="Garena">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#222">
+<meta name="apple-mobile-web-app-status-bar-style" content="#222">
+<meta name="msapplication-navbutton-color" content="#222">
+<link rel="canonical" href="index.html" />
+<link rel="shortcut icon" href="public/images/favicon.ico" />
+<link rel="shortcut icon" href="public/images/favicon.ico" />
+<link rel="icon" href="public/images/favicon.ico" sizes="32x32" />
+<link rel="icon" href="public/images/favicon.ico" sizes="192x192" />
+<link rel="apple-touch-icon" href="public/images/favicon.ico" />
+<meta name="msapplication-TileImage" content="https://recarga-jogooficial.vip/public/images/favicon.ico" />
+<link href="public/css/bootstrap.min.css" rel="stylesheet">
+<link href="public/css/swiper-bundle.min.css" rel="stylesheet">
+<link href="public/css/all.min.css" rel="stylesheet">
+<link href="public/css/style.css%3Fv=1.0.11.css" rel="stylesheet">
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-subids
+  data-utmify-ignore-iframe
+  async
+  defer
+></script>
+<script>
+  window.googlePixelId = "684079fe9a0d13fb81d6c6e8";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+</head>
+<body data-id="68d483493e99f">
+    <main id="content-page">
+        <section id="home" class="home2" style="min-height:100vh;">
+    <div class="container">
+        <div class="entrada">
+            <div class="content">
+                <div class="image">
+                    <img src="public/images/booyah.png" alt="FreeFire Garena">
+                </div>
+                <h2>Super BÔNUS concedido!</h2>
+                <p>Receba agora um super bônus exclusivo válido apenas por alguns minutos!</p>
+                <div class="bonus">
+                    <span>Você ganhou 70% de desconto no plano de 5600 diamantes!</span>
+                </div>
+                <div class="resgatar">
+                    <h3><img src="public/images/diamond.png" alt="Diamantes">Coloque seu ID para fazer o resgate!</h3>
+                    <div class="content-form" id="containerForm">
+                        <input name="userId" id="userId" placeholder="Digite seu ID do Free Fire" autocomplete="off">
+                        <a href="javascript:void(0)" class="btn-resgatar d-flex align-items-center justify-content-center" id="checkIdButton"><i class="fa-solid fa-gift"></i> Resgatar Bônus</a>
+                    </div>
+                    <div class="loader" id="loader" style="border-top-color:rgb(216, 25, 12);"></div>
+                </div>
+                <div id="messageSection"></div>
+                <small>*Oferta por tempo limitado. Sujeita à disponibilidade</small>
+                <hr class="separador">
+                <div class="copy">&copy; 2025 Todos os direitos reservados</div>
+                <div class="links d-flex align-items-center">
+                    <a href="javascript:void(0)" class="open-politica">Política de Privacidade</a>
+                    <a href="javascript:void(0)" class="open-termos">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal" id="modal-privacidade">
+    <div class="modal-content">
+      <h2>Política de Privacidade</h2>
+      <p>Coletamos somente informações essenciais para fornecer nossos serviços com excelência. Seus dados são protegidos com criptografia de ponta e nunca são compartilhados com terceiros.</p>
+      <p>Ao utilizar nosso sistema, você concorda com os termos descritos nesta política.</p>
+    </div>
+</div>
+<div class="modal" id="modal-termos">
+    <div class="modal-content">
+      <h2>Termos de Uso</h2>
+      <p>Nosso site oferece rastreamento com base em dados públicos e atualizações fornecidas por transportadoras. Não garantimos prazos de entrega ou dados fornecidos por terceiros.</p>
+      <p>Ao continuar navegando, você concorda com nossos termos. Leia atentamente para total compreensão.</p>
+    </div>
+</div>
+    </main>
+<script src="public/js/jquery.min.js"></script>
+<script src="public/js/jquery.mask.min.js"></script>
+<script src="public/js/bootstrap.min.js"></script>
+<script src="public/js/swiper-bundle.min.js"></script>
+<script src="public/js/functions.js"></script>
+<script>
+    $('.open-politica').click(function(){
+        $('#modal-privacidade').addClass('active');
+    });
+
+    $('.open-termos').click(function(){
+        $('#modal-termos').addClass('active');
+    });
+
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+            this.classList.remove('active');
+            }
+        });
+    });
+
+    const BACKEND_URL = "https://recarga-jogooficial.vip/api/checkPlayer";
+    const MAX_ATTEMPTS = 7;
+
+    const checkIdButton = document.getElementById('checkIdButton');
+    const formContainer = document.getElementById('containerForm');
+    const loader = document.getElementById('loader');
+    const inputSection = document.getElementById('userId');
+    const messageSection = document.getElementById('messageSection');
+
+    function getLoginAttempts() {
+        return parseInt(localStorage.getItem('loginAttempts') || '0');
+    }
+
+    function setLoginAttempts(attempts) {
+        localStorage.setItem('loginAttempts', attempts.toString());
+    }
+
+    function isBlocked() {
+        return localStorage.getItem('isBlocked') === 'true';
+    }
+
+    function setBlocked(blocked) {
+        localStorage.setItem('isBlocked', blocked.toString());
+    }
+
+    function displayMessage(text, type = 'info') {
+        messageSection.innerHTML = `<div class="alert ${type}">${text}</div>`;
+    }
+
+    function handleBlockedState() {
+        if (isBlocked()) {
+            displayMessage(`Você excedeu o número máximo de ${MAX_ATTEMPTS} tentativas. Por favor, tente novamente mais tarde.`, 'alert-danger');
+            checkIdButton.disabled = true;
+            inputSection.disabled = true;
+            return true;
+        }
+        return false;
+    }
+
+    async function checkPlayerId() {
+        if (handleBlockedState()) return;
+
+        const playerUid = inputSection.value.trim();
+        const fixedRegion = 'br';
+
+        if (!playerUid) {
+            displayMessage('Por favor, insira seu ID de Jogador para ofertas personalizadas, ou clique em "Continue mesmo assim" para ofertas gerais.', 'alert-danger');
+            return;
+        }
+
+        if (!/^\d{6,12}$/.test(playerUid)) {
+            displayMessage('ID inválido. Por favor, insira apenas números (6 a 12 dígitos).', 'alert-danger');
+            return;
+        }
+
+        loader.style.display = 'block';
+        checkIdButton.disabled = true;
+        messageSection.innerHTML = '';
+        formContainer.style.display = 'none';
+
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+            const formData = new FormData();
+            formData.append('PlayerUid', playerUid);
+            formData.append('region', fixedRegion);
+
+            const response = await fetch(BACKEND_URL, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json'
+                },
+                body: formData,
+                credentials: 'same-origin'
+            });
+            
+            const data = await response.json();
+
+            if (!response.ok || data.error || !data.data || !data.data.id || !data.data.username) {
+                let attempts = getLoginAttempts() + 1;
+                setLoginAttempts(attempts);
+                const errorMessage = 'Jogador não encontrado. Verifique se o ID está correto e tente novamente.';
+                displayMessage(errorMessage, 'alert-danger');
+                if (attempts >= MAX_ATTEMPTS) {
+                    setBlocked(true);
+                    handleBlockedState();
+                } else {
+                    loader.style.display = 'none';
+                    checkIdButton.disabled = false;
+                    formContainer.style.display = 'block'; 
+                }
+            } else {
+                setLoginAttempts(0);
+                localStorage.setItem('player', JSON.stringify(data.result));
+                var user = data.data.username;
+                var id = data.data.id;
+                
+                $.ajax({
+                    url: "https://recarga-jogooficial.vip/save-player",
+                    method: 'POST',
+                    headers: {
+                        "X-CSRF-TOKEN": "dqDWzpB3tP9nikkSTaISha9UBgRhaPVRrDAg25Hd"
+                    },
+                    data: {
+                        user: user,
+                        id: id
+                    },
+                    success: function (response) {
+                        window.location.href = "https://recarga-jogooficial.vip/recarga";
+                    },
+                    beforeSend: function() { 
+                        loader.style.display = 'block';
+                        checkIdButton.disabled = true;
+                        messageSection.innerHTML = '';
+                        formContainer.style.display = 'none';
+                    },
+                    complete: function(){             
+                        $('#loading-form').css({'display':'none'});
+                    },
+                    error: function (error) {
+                        console.error('Erro ao atualizar carrinho:', error);
+                    }
+                });
+                
+            }
+        } catch (error) {
+            console.error("Erro ao buscar dados:", error);
+            displayMessage('Ocorreu um erro ao conectar com o servidor. Tente novamente.', 'alert-danger');
+        } finally {
+            loader.style.display = 'none';
+            if (!isBlocked()){
+                checkIdButton.disabled = false;
+            }
+        }
+    }
+    checkIdButton.addEventListener('click', checkPlayerId);
+
+    window.addEventListener('load', () => {
+        handleBlockedState();
+    });
+</script>
+</body>
+</html>
